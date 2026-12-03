@@ -67,7 +67,9 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                   Tags
                 </h2>
                 <div className="mt-2 flex flex-wrap">
-                  {tags?.map((tag) => <Tag key={tag} text={tag} />)}
+                  {tags?.map((tag) => (
+                    <Tag key={tag} text={tag} />
+                  ))}
                 </div>
               </div>
               <div className="pb-5">
