@@ -144,7 +144,9 @@ export default function ListLayoutWithTags({
                               </time>
                             </span>
                             <div className="-ml-0 flex flex-wrap">
-                              {tags?.map((tag) => <Tag key={tag} text={tag} />)}
+                              {tags?.map((tag) => (
+                                <Tag key={tag} text={tag} />
+                              ))}
                             </div>
                           </div>
                         </div>
