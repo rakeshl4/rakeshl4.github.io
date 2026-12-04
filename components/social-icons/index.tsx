@@ -28,6 +28,21 @@ const components = {
   bluesky: Bluesky,
 }
 
+const labels: Record<keyof typeof components, string> = {
+  mail: 'Email',
+  github: 'GitHub',
+  facebook: 'Facebook',
+  youtube: 'YouTube',
+  linkedin: 'LinkedIn',
+  twitter: 'Twitter',
+  x: 'X',
+  mastodon: 'Mastodon',
+  threads: 'Threads',
+  instagram: 'Instagram',
+  medium: 'Medium',
+  bluesky: 'Bluesky',
+}
+
 type SocialIconProps = {
   kind: keyof typeof components
   href: string | undefined
@@ -45,15 +60,13 @@ const SocialIcon = ({ kind, href, size = 8 }: SocialIconProps) => {
 
   return (
     <a
-      className="text-sm text-gray-500 transition hover:text-gray-600"
+      className="text-muted hover:text-fg rounded-control inline-flex h-9 w-9 items-center justify-center transition-colors"
       target="_blank"
       rel="noopener noreferrer"
       href={href}
     >
-      <span className="sr-only">{kind}</span>
-      <SocialSvg
-        className={`hover:text-primary-500 dark:hover:text-primary-400 fill-current text-gray-700 dark:text-gray-200 h-${size} w-${size}`}
-      />
+      <span className="sr-only">{labels[kind]}</span>
+      <SocialSvg aria-hidden="true" className={`fill-current h-${size} w-${size}`} />
     </a>
   )
 }

@@ -1,49 +1,127 @@
 @import 'tailwindcss';
-@plugin "@tailwindcss/forms";
+@plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 @source '../node_modules/pliny';
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Custom animation delay classes */
-.animation-delay-2000 {
-  animation-delay: 2s;
+/*
+  BinaryTrails design tokens
+  --------------------------
+  Semantic colour roles live in --bt-* variables (light on :root, dark on .dark)
+  and are exposed to Tailwind as bg-bg, bg-surface, border-border, text-fg,
+  text-muted, text-accent, bg-accent, text-accent-fg, ring-ring, etc.
+  Change the accent in one place: --bt-accent / --bt-accent-hover below.
+
+  Contrast audit (WCAG 2.1, computed from the oklch values; on bg / on surface):
+    light  fg zinc-900 17.73 / 16.98 · muted zinc-600 7.73 / 7.40
+           accent sky-700 5.85 / 5.61 · accent-hover sky-800 7.52
+           accent-fg white on accent 5.85 (on accent-hover 7.52)
+           ring sky-600 4.02 · border-strong zinc-500 4.83 / 4.62
+    dark   fg zinc-100 18.07 / 16.11 · muted zinc-400 7.56 / 6.74
+           accent sky-400 9.11 / 8.12 · accent-hover sky-300 11.94
+           accent-fg zinc-950 on accent 9.11 (on accent-hover 11.94)
+           ring sky-400 9.11 · border-strong zinc-500 4.12 / 3.67
+    Text pairs >= 4.5:1; ring and control borders (--bt-border-strong) >= 3:1.
+    --bt-border is decorative (card and section dividers) and exempt from SC 1.4.11.
+*/
+
+:root {
+  --bt-bg: var(--color-white);
+  --bt-surface: var(--color-zinc-50);
+  --bt-border: var(--color-zinc-200);
+  --bt-border-strong: var(--color-zinc-500);
+  --bt-fg: var(--color-zinc-900);
+  --bt-muted: var(--color-zinc-600);
+  --bt-accent: var(--color-sky-700);
+  --bt-accent-hover: var(--color-sky-800);
+  --bt-accent-fg: var(--color-white);
+  --bt-accent-subtle: var(--color-sky-50);
+  --bt-ring: var(--color-sky-600);
+
+  --bt-duration: 150ms;
+  --bt-ease: cubic-bezier(0, 0, 0.2, 1);
+  --bt-header-height: 4rem;
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+.dark {
+  --bt-bg: var(--color-zinc-950);
+  --bt-surface: var(--color-zinc-900);
+  --bt-border: var(--color-zinc-800);
+  --bt-border-strong: var(--color-zinc-500);
+  --bt-fg: var(--color-zinc-100);
+  --bt-muted: var(--color-zinc-400);
+  --bt-accent: var(--color-sky-400);
+  --bt-accent-hover: var(--color-sky-300);
+  --bt-accent-fg: var(--color-zinc-950);
+  --bt-accent-subtle: color-mix(in oklab, var(--color-sky-400) 12%, transparent);
+  --bt-ring: var(--color-sky-400);
+}
+
+/* Semantic roles as Tailwind utilities (resolved at use-time, so they follow the theme) */
+@theme inline {
+  --color-bg: var(--bt-bg);
+  --color-surface: var(--bt-surface);
+  --color-border: var(--bt-border);
+  --color-border-strong: var(--bt-border-strong);
+  --color-fg: var(--bt-fg);
+  --color-muted: var(--bt-muted);
+  --color-accent: var(--bt-accent);
+  --color-accent-hover: var(--bt-accent-hover);
+  --color-accent-fg: var(--bt-accent-fg);
+  --color-accent-subtle: var(--bt-accent-subtle);
+  --color-ring: var(--bt-ring);
 }
 
 /* Core theme configuration */
 @theme {
   /* Font families */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+    monospace;
 
-  /* Colors */
-  /* Darker blue color scheme */
-  --color-primary-50: oklch(0.961 0.028 233.881); /* Light blue */
-  --color-primary-100: oklch(0.929 0.052 233.064);
-  --color-primary-200: oklch(0.885 0.092 232.475);
-  --color-primary-300: oklch(0.828 0.138 231.793);
-  --color-primary-400: oklch(0.7 0.187 228.945);
-  --color-primary-500: oklch(0.58 0.23 227.001); /* Medium-dark blue */
-  --color-primary-600: oklch(0.52 0.235 226.242);
-  --color-primary-700: oklch(0.45 0.212 225.092);
-  --color-primary-800: oklch(0.38 0.178 224.208);
-  --color-primary-900: oklch(0.32 0.147 223.541);
-  --color-primary-950: oklch(0.2 0.124 222.695); /* Very dark blue */
+  /* Accent scale (sky, hue ~230, matches the BinaryTrails logo #54B8DD).
+     Kept as primary-* for MDX content, prose and pliny components. */
+  --color-primary-50: oklch(0.977 0.013 236.62);
+  --color-primary-100: oklch(0.951 0.026 236.824);
+  --color-primary-200: oklch(0.901 0.058 230.902);
+  --color-primary-300: oklch(0.828 0.111 230.318);
+  --color-primary-400: oklch(0.746 0.16 232.661);
+  --color-primary-500: oklch(0.685 0.169 237.323);
+  --color-primary-600: oklch(0.588 0.158 241.966);
+  --color-primary-700: oklch(0.5 0.134 242.749);
+  --color-primary-800: oklch(0.443 0.11 240.79);
+  --color-primary-900: oklch(0.391 0.09 240.876);
+  --color-primary-950: oklch(0.293 0.066 243.157);
 
-  --color-gray-50: oklch(0.985 0.002 247.839);
-  --color-gray-100: oklch(0.967 0.003 264.542);
-  --color-gray-200: oklch(0.928 0.006 264.531);
-  --color-gray-300: oklch(0.872 0.01 258.338);
-  --color-gray-400: oklch(0.707 0.022 261.325);
-  --color-gray-500: oklch(0.551 0.027 264.364);
-  --color-gray-600: oklch(0.446 0.03 256.802);
-  --color-gray-700: oklch(0.373 0.034 259.733);
-  --color-gray-800: oklch(0.278 0.033 256.848);
-  --color-gray-900: oklch(0.21 0.034 264.665);
-  --color-gray-950: oklch(0.13 0.028 261.692);
+  /* Neutrals: gray-* aliased to zinc so template and pliny classes match the palette */
+  --color-gray-50: oklch(0.985 0 0);
+  --color-gray-100: oklch(0.967 0.001 286.375);
+  --color-gray-200: oklch(0.92 0.004 286.32);
+  --color-gray-300: oklch(0.871 0.006 286.286);
+  --color-gray-400: oklch(0.705 0.015 286.067);
+  --color-gray-500: oklch(0.552 0.016 285.938);
+  --color-gray-600: oklch(0.442 0.017 285.786);
+  --color-gray-700: oklch(0.37 0.013 285.805);
+  --color-gray-800: oklch(0.274 0.006 286.033);
+  --color-gray-900: oklch(0.21 0.006 285.885);
+  --color-gray-950: oklch(0.141 0.005 285.823);
+
+  /* Radii and shadows */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 2px 4px 0 rgb(0 0 0 / 0.05), 0 4px 12px 0 rgb(0 0 0 / 0.08);
+
+  /* Spacing rhythm for page sections */
+  --spacing-section: 3rem;
+  --spacing-section-lg: 4rem;
+
+  /* Motion */
+  --default-transition-duration: var(--bt-duration);
+  --default-transition-timing-function: var(--bt-ease);
 
   /* Line heights */
   --line-height-11: 2.75rem;
@@ -57,70 +135,105 @@
   --z-80: 80;
 }
 
-/* AI Blog Title Custom Styling */
-.font-tech {
-  font-family: var(--font-inter), 'Consolas', monospace;
-  letter-spacing: 0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.ai-title::before {
-  content: '< ';
-  color: var(--color-primary-500);
-  opacity: 0.9;
-}
-
-.ai-title::after {
-  content: ' >';
-  color: var(--color-primary-500);
-  opacity: 0.9;
-}
-
-.dark .ai-title::before,
-.dark .ai-title::after {
-  color: var(--color-primary-400);
-  opacity: 0.9;
-}
-
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
+  /*
+    Tailwind v4 defaults border colour to currentColor; keep a neutral default.
+  */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--bt-border, currentColor);
   }
 
-  a,
-  button {
-    outline-color: var(--color-primary-500);
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: calc(var(--bt-header-height) + 1rem);
   }
 
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid;
+  body {
+    background-color: var(--bt-bg);
+    color: var(--bt-fg);
+    line-height: 1.7;
+  }
+
+  /* Heading scale */
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--bt-fg);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  /* Visible keyboard focus on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--bt-ring);
+    outline-offset: 2px;
     border-radius: var(--radius-sm);
-    outline-color: var(--color-primary-500);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--bt-accent) 25%, transparent);
+  }
+}
+
+@layer components {
+  /* Page title: same size, weight and spacing on every page */
+  .bt-page-title {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--bt-fg);
+    @media (width >= 40rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--text-4xl--line-height);
+    }
+  }
+
+  .bt-page-intro {
+    margin-top: 0.75rem;
+    font-size: var(--text-lg);
+    color: var(--bt-muted);
+    max-width: 65ch;
+  }
+
+  .bt-h2 {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: 700;
+  }
+
+  .bt-h3 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: 600;
+  }
+
+  .bt-h4 {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    font-weight: 600;
+  }
+
+  /* Readable measure for long-form text */
+  .bt-reading {
+    max-width: 70ch;
   }
 }
 
 @layer utilities {
   .prose {
     & a {
-      color: var(--color-primary-500);
+      color: var(--bt-accent);
       &:hover {
-        color: var(--color-primary-600);
+        color: var(--bt-accent-hover);
       }
       & code {
-        color: var(--color-primary-400);
+        color: var(--bt-accent);
       }
     }
     & :where(h1, h2) {
@@ -131,23 +244,30 @@
       font-weight: 600;
     }
     & :where(code):not(pre code) {
-      color: var(--color-primary-600);
+      color: var(--bt-accent);
     }
   }
 
   .prose-invert {
-    & a {
-      color: var(--color-primary-500);
-      &:hover {
-        color: var(--color-primary-400);
-      }
-      & code {
-        color: var(--color-primary-400);
-      }
-    }
     & :where(h1, h2, h3, h4, h5, h6) {
       color: var(--color-gray-100);
     }
+  }
+}
+
+/* Reduced motion: disable non-essential transitions, animations and smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -160,7 +280,7 @@
 }
 
 .footnotes {
-  @apply mt-12 border-t border-gray-200 pt-8 dark:border-gray-700;
+  @apply border-border mt-12 border-t pt-8;
 }
 
 .data-footnote-backref {

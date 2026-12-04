@@ -23,7 +23,7 @@ yarn install
 yarn dev
 ```
 
-Open http://localhost:3000. Posts live in `data/blog/`, site settings in `data/siteMetadata.js`.
+Open http://localhost:3000. Posts live in `data/posts/YYYY/MM/` (drafts in `docs/draft/`), site settings in `data/siteMetadata.js`.
 
 ## Build
 
