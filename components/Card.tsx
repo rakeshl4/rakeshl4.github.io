@@ -7,7 +7,11 @@ import Image from './Image'
 import Link from './Link'
 import Tag from './Tag'
 
-/** Shared card surface. Interactive cards get a subtle border/shadow change, never scaling. */
+/**
+ * Shared card surface. Interactive cards get a subtle border/shadow change, never scaling.
+ * Keyboard focus on the card's main link (marked data-card-link) rings the whole card;
+ * focus on a nested link such as a tag rings only that link.
+ */
 export function CardShell({
   children,
   interactive = true,
@@ -18,11 +22,11 @@ export function CardShell({
   className?: string
 }) {
   const hover = interactive
-    ? 'hover:border-accent/50 hover:shadow-card-hover focus-within:border-accent/60'
+    ? 'hover:border-accent/40 hover:shadow-card-hover has-[[data-card-link]:focus-visible]:border-accent/60 has-[[data-card-link]:focus-visible]:shadow-card-hover has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-ring'
     : ''
   return (
     <div
-      className={`border-border bg-bg rounded-card shadow-card relative flex h-full flex-col border transition ${hover} ${className}`}
+      className={`group border-border bg-bg rounded-card shadow-card relative flex h-full flex-col border transition ${hover} ${className}`}
     >
       {children}
     </div>
@@ -31,6 +35,12 @@ export function CardShell({
 
 /** Title link stretched over the whole card, so each card has a single link target. */
 const stretched = "after:absolute after:inset-0 after:rounded-card after:content-['']"
+
+/** Props for a card's main link: stretched, accent on card hover, focus ring moved to the card. */
+const cardLink = {
+  'data-card-link': '',
+  className: `group-hover:text-accent focus-visible:text-accent supports-[selector(:has(*))]:focus-visible:outline-none transition-colors ${stretched}`,
+}
 
 type Heading = 'h2' | 'h3'
 
@@ -46,18 +56,20 @@ interface ArticleCardProps {
 export function ArticleCard({ title, href, date, summary, tags, as: H = 'h2' }: ArticleCardProps) {
   return (
     <CardShell>
-      <article className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-        <time dateTime={date} className="text-muted text-sm">
+      <article className="flex flex-1 flex-col p-5 sm:p-6">
+        <time dateTime={date} className="text-muted/85 text-sm tabular-nums">
           {formatDate(date, siteMetadata.locale)}
         </time>
-        <H className="text-fg text-xl leading-snug font-semibold tracking-tight">
-          <Link href={href} className={`hover:text-accent transition-colors ${stretched}`}>
+        <H className="bt-card-title mt-1.5">
+          <Link href={href} {...cardLink}>
             {title}
           </Link>
         </H>
-        {summary && <p className="text-muted line-clamp-3 text-base">{summary}</p>}
+        {summary && (
+          <p className="text-muted mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed">{summary}</p>
+        )}
         {tags && tags.length > 0 && (
-          <div className="relative z-10 mt-auto flex flex-wrap gap-2 pt-1">
+          <div className="relative z-10 mt-auto flex flex-wrap gap-1.5 pt-4">
             {tags.map((tag) => (
               <Tag key={tag} text={tag} />
             ))}
@@ -94,7 +106,8 @@ export function ProjectCard({ title, description, imgSrc, href, as: H = 'h2' }: 
           {href ? (
             <Link
               href={href}
-              className={`hover:text-accent inline-flex items-center gap-1 transition-colors ${stretched}`}
+              {...cardLink}
+              className={`inline-flex items-center gap-1 ${cardLink.className}`}
             >
               {title}
               {external && (

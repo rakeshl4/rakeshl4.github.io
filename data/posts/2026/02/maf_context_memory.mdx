@@ -3,6 +3,7 @@ title: Long-Term Memory for AI Agents - Building Personalized Experiences with M
 date: '2026-02-09'
 tags: ['AI Agent', 'Microsoft Agent Framework', 'Context Engineering', 'Memory']
 draft: false
+sourceRepo: https://github.com/binarytrails-ai/maf-context-engineering
 images: ['/static/images/2026-02-09/cover.png']
 summary: A language model does not have its own memory. It can only respond based on the the messages and context provided to it in each conversation. Providing the right context is critical to getting results that feel personalized and intelligent. This is where memory comes in. But what does memory look like in an AI agent? How can we build systems that remember user preferences across conversations, without overwhelming users with questions or forcing them to repeat themselves? In this post, we will explore short-term and long-term agent memory.
 ---
@@ -16,8 +17,6 @@ In this post, we'll explore **short-term** and **long-term** agent memory.
 We will take an example of a travel assistant agent that learns user preferences (like budget, interests, travel style) during conversations and remembers them for future interactions.
 
 We will use Microsoft Agent Framework's powerful **AI Context Providers** to implement this memory system, demonstrating how to extract information from conversations, persist it with proper scoping, and inject it back into the agent's context.
-
-💡 **Source Code**: You can find the full working implementation of the examples discussed in this post in the GitHub repository: [maf-context-engineering](https://github.com/binarytrails-ai/maf-context-engineering)
 
 ## Understanding Memory in AI Agents
 
