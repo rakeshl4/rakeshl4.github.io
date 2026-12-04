@@ -1,55 +1,37 @@
 import siteMetadata from '@/data/siteMetadata'
-import headerNavLinks from '@/data/headerNavLinks'
 import Logo from '@/data/logo.svg'
 import Link from './Link'
 import MobileNav from './MobileNav'
-import ThemeSwitch from './ThemeSwitch'
+import NavLinks from './NavLinks'
 import SearchButton from './SearchButton'
+import SectionContainer from './SectionContainer'
+import ThemeSwitch from './ThemeSwitch'
 
 const Header = () => {
-  let headerClass =
-    'flex items-center w-full bg-white/90 dark:bg-gray-950/90 justify-between py-6 backdrop-blur-md border-b border-gray-200 dark:border-gray-800'
-  if (siteMetadata.stickyNav) {
-    headerClass += ' sticky top-0 z-50'
-  }
+  const position = siteMetadata.stickyNav ? 'sticky top-0' : 'relative'
 
   return (
-    <header className={headerClass}>
-      <Link href="/" aria-label={siteMetadata.headerTitle}>
-        <div className="flex items-center justify-between">
-          <div className="mr-3">
-            <Logo />
-          </div>
-          {typeof siteMetadata.headerTitle === 'string' ? (
-            <div className="font-space-grotesk text-primary-700 dark:text-primary-400 h-6 text-xl font-bold tracking-tight sm:h-8 sm:text-2xl md:text-3xl">
-              {siteMetadata.headerTitle}
-            </div>
-          ) : (
-            siteMetadata.headerTitle
-          )}
+    <header className={`${position} border-border bg-bg z-50 border-b`}>
+      <SectionContainer className="flex h-16 items-center justify-between gap-4">
+        <Link
+          href="/"
+          aria-label={`${siteMetadata.headerTitle} home`}
+          className="text-fg flex shrink-0 items-center gap-2.5"
+        >
+          <Logo viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true" />
+          <span className="text-lg font-extrabold tracking-tight sm:text-xl">
+            {siteMetadata.headerTitle}
+          </span>
+        </Link>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Primary" className="hidden lg:block">
+            <NavLinks />
+          </nav>
+          <SearchButton />
+          <ThemeSwitch />
+          <MobileNav />
         </div>
-      </Link>
-      <div className="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
-        <div className="no-scrollbar hidden max-w-40 items-center gap-x-4 overflow-x-auto sm:flex md:max-w-72 lg:max-w-96">
-          {headerNavLinks
-            .filter((link) => link.href !== '/')
-            .map((link) => (
-              <Link
-                key={link.title}
-                href={link.href}
-                className="group relative m-1 px-3 py-1 font-medium text-gray-700 dark:text-gray-200"
-              >
-                <span className="group-hover:text-primary-600 dark:group-hover:text-primary-400 relative z-10 transition-colors duration-200">
-                  {link.title}
-                </span>
-                <span className="bg-primary-600 dark:bg-primary-400 absolute bottom-0 left-0 h-0.5 w-0 transition-all duration-300 group-hover:w-full"></span>
-              </Link>
-            ))}
-        </div>
-        <SearchButton />
-        <ThemeSwitch />
-        <MobileNav />
-      </div>
+      </SectionContainer>
     </header>
   )
 }

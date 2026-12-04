@@ -1,27 +1,21 @@
-interface Project {
+export interface Project {
   title: string
   description: string
+  /** Internal path ('/posts/…') or external URL */
   href?: string
+  /** 16:9 image under /static/images/ */
   imgSrc?: string
 }
 
-const projectsData: Project[] = [
-  {
-    title: 'A Search Engine',
-    description: `What if you could look up any information in the world? Webpages, images, videos
-    and more. Google has many features to help you find exactly what you're looking
-    for.`,
-    imgSrc: '/static/images/google.png',
-    href: 'https://www.google.com',
-  },
-  {
-    title: 'The Time Machine',
-    description: `Imagine being able to travel back in time or to the future. Simple turn the knob
-    to the desired date and press "Go". No more worrying about lost keys or
-    forgotten headphones with this simple yet affordable solution.`,
-    imgSrc: '/static/images/time-machine.jpg',
-    href: '/blog/the-time-machine',
-  },
-]
+/**
+ * Projects shown on /projects.
+ * Example entry:
+ * {
+ *   title: 'maf-agent-skills',
+ *   description: 'Reusable skills for Microsoft Agent Framework agents.',
+ *   href: 'https://github.com/rakeshl4/…',
+ * },
+ */
+const projectsData: Project[] = []
 
 export default projectsData
