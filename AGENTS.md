@@ -32,7 +32,9 @@ Generated, do not hand-edit: `app/tag-data.json`, `.contentlayer/`, `.next/`, `o
 
 ## Post frontmatter
 
-Required: `title`, `date`. Optional: `tags`, `draft`, `summary`, `images`, `lastmod`, `layout`, `authors`, `bibliography`, `canonicalUrl`.
+Required: `title`, `date`. Optional: `tags`, `draft`, `summary`, `images`, `lastmod`, `layout`, `authors`, `bibliography`, `canonicalUrl`, `sourceRepo`.
+
+- `sourceRepo`: GitHub URL of the post's working code. `PostLayout` shows it as a "Source code" callout under the header, so don't also add a "💡 Source Code" line in the body.
 
 ```mdx
 ---

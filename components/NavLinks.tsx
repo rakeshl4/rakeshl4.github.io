@@ -62,7 +62,8 @@ export default function NavLinks({ variant = 'desktop', onNavigate }: Props) {
               {active && (
                 <span
                   aria-hidden="true"
-                  className="bg-accent absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full"
+                  // Sits on the header's bottom border: half of (header height + 1px border - 2.25rem link height).
+                  className="bg-accent absolute inset-x-3 bottom-[calc((2.25rem_-_1px_-_var(--bt-header-height))/2)] h-0.5 rounded-full"
                 />
               )}
             </Link>

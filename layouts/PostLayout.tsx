@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog, Authors } from 'contentlayer/generated'
 import Comments from '@/components/Comments'
@@ -7,6 +8,7 @@ import PageTitle from '@/components/PageTitle'
 import SectionContainer from '@/components/SectionContainer'
 import Image from '@/components/Image'
 import Tag from '@/components/Tag'
+import SourceCodeCallout from '@/components/SourceCodeCallout'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 
@@ -29,41 +31,49 @@ interface LayoutProps {
 }
 
 export default function PostLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { filePath, path, slug, date, title, tags } = content
+  const { path, date, title, tags, sourceRepo } = content
   const basePath = path.split('/')[0]
 
   return (
     <SectionContainer>
       <ScrollTopAndComment />
       <article>
-        <div className="divide-y divide-gray-200 dark:divide-gray-700">
-          <header className="pt-6 pb-6">
-            <div className="text-sm">
-              <Link
-                href={`/${basePath}`}
-                className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                aria-label="All posts"
-              >
-                &larr; All posts
-              </Link>
-            </div>
-            <div className="mt-4 space-y-1 text-center">
-              <PageTitle>{title}</PageTitle>
-              <div className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                <time dateTime={date}>
-                  {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
-                </time>
+        <div className="divide-border divide-y">
+          <header className="pt-6 pb-8">
+            <Link
+              href={`/${basePath}`}
+              className="text-accent hover:text-accent-hover group/back inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+            >
+              <ArrowLeft
+                className="h-4 w-4 transition-transform group-hover/back:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              All posts
+            </Link>
+            <div className="mt-6">
+              <div className="mx-auto max-w-3xl text-center">
+                <PageTitle>{title}</PageTitle>
+                <p className="text-muted mt-3 text-sm">
+                  <time dateTime={date}>
+                    {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
+                  </time>
+                </p>
+                {tags && tags.length > 0 && (
+                  <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                    {tags.map((tag) => (
+                      <Tag key={tag} text={tag} />
+                    ))}
+                  </div>
+                )}
               </div>
-              {tags && tags.length > 0 && (
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {tags.map((tag) => (
-                    <Tag key={tag} text={tag} />
-                  ))}
+              {sourceRepo && (
+                <div className="mt-6">
+                  <SourceCodeCallout href={sourceRepo} />
                 </div>
               )}
             </div>
           </header>
-          <div className="prose dark:prose-invert max-w-none pt-10 pb-8">{children}</div>
+          <div className="prose dark:prose-invert bt-article max-w-none pt-8 pb-8">{children}</div>
         </div>
       </article>
     </SectionContainer>

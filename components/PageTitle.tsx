@@ -5,5 +5,5 @@ interface Props {
 }
 
 export default function PageTitle({ children }: Props) {
-  return <h1 className="bt-page-title">{children}</h1>
+  return <h1 className="bt-page-title bt-post-title">{children}</h1>
 }

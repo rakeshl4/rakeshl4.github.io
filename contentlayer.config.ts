@@ -109,6 +109,8 @@ export const Blog = defineDocumentType(() => ({
     layout: { type: 'string' },
     bibliography: { type: 'string' },
     canonicalUrl: { type: 'string' },
+    // GitHub repository URL with the post's working code; shown as a callout under the header.
+    sourceRepo: { type: 'string' },
   },
   computedFields: {
     ...computedFields,

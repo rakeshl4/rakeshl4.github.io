@@ -92,7 +92,7 @@ export default function ListLayoutWithTags({
         <aside className="hidden w-60 shrink-0 lg:block">
           <nav
             aria-label="Topics"
-            className="border-border bg-surface rounded-card sticky top-24 max-h-[calc(100vh-8rem)] overflow-auto border p-3"
+            className="border-border bg-surface rounded-card sticky top-28 max-h-[calc(100vh-9rem)] overflow-auto border p-3"
           >
             <Link
               href="/posts"
