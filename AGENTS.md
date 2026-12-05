@@ -13,20 +13,22 @@ Personal tech blog. Next.js 15 (App Router) + Contentlayer2 + Tailwind v4, based
 
 ## Where things live
 
-| What                                               | Path                                                                                                     |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Published posts                                    | `data/posts/YYYY/MM/<slug>.mdx` (older posts use `YYYY/MM/DD/`). Contentlayer picks up `posts/**/*.mdx`. |
-| Drafts (working copies, not built)                 | `docs/draft/*.md`                                                                                        |
-| Post images                                        | `public/static/images/<YYYY-MM-DD>/`, referenced as `/static/images/<YYYY-MM-DD>/<file>.png`             |
-| Site settings (title, author, analytics, comments) | `data/siteMetadata.js`                                                                                   |
-| Header nav                                         | `data/headerNavLinks.ts`                                                                                 |
-| About page / author                                | `data/authors/default.mdx`                                                                               |
-| Projects page data (currently hidden in nav)       | `data/projectsData.ts`                                                                                   |
-| Content schema                                     | `contentlayer.config.ts`                                                                                 |
-| Pages / routes                                     | `app/`                                                                                                   |
-| Post layouts                                       | `layouts/` (`PostLayout` is the default; also `PostSimple`, `PostBanner`, `ListLayout*`)                 |
-| Shared components                                  | `components/`; MDX component map in `components/MDXComponents.tsx`                                       |
-| CI / deploy                                        | `.github/workflows/pages.yml`: builds and deploys on push to `main`                                      |
+| What                                               | Path                                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Published posts                                    | `data/posts/YYYY/MM/<slug>.mdx` (older posts use `YYYY/MM/DD/`). Contentlayer picks up `posts/**/*.mdx`.             |
+| Drafts (working copies, not built)                 | `docs/draft/*.md`                                                                                                    |
+| Post images                                        | `public/static/images/<YYYY-MM-DD>/`, referenced as `/static/images/<YYYY-MM-DD>/<file>.png`                         |
+| Events page data                                   | `data/eventsData.ts` (date helpers in `lib/eventDates.ts`)                                                           |
+| Event images                                       | `public/static/images/events/<event-slug>/thumbnail.jpg`, 480×270 (16:9) JPEG, ~30 KB. Every image needs `alt` text. |
+| Site settings (title, author, analytics, comments) | `data/siteMetadata.js`                                                                                               |
+| Header nav                                         | `data/headerNavLinks.ts`                                                                                             |
+| About page / author                                | `data/authors/default.mdx`                                                                                           |
+| Projects page data (currently hidden in nav)       | `data/projectsData.ts`                                                                                               |
+| Content schema                                     | `contentlayer.config.ts`                                                                                             |
+| Pages / routes                                     | `app/`                                                                                                               |
+| Post layouts                                       | `layouts/` (`PostLayout` is the default; also `PostSimple`, `PostBanner`, `ListLayout*`)                             |
+| Shared components                                  | `components/`; MDX component map in `components/MDXComponents.tsx`                                                   |
+| CI / deploy                                        | `.github/workflows/pages.yml`: builds and deploys on push to `main`                                                  |
 
 Generated, do not hand-edit: `app/tag-data.json`, `.contentlayer/`, `.next/`, `out/`, `public/search.json`, `public/feed.xml`.
 
