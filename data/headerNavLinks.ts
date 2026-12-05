@@ -7,9 +7,8 @@ export interface NavLink {
 const headerNavLinks: NavLink[] = [
   { href: '/', title: 'Home' },
   { href: '/posts', title: 'Blog' },
-  // Topics tab removed: the Blog page's sidebar already lists topics. /tags/<tag> pages still exist.
-  // Hidden for now; pages still build at /speaking and /projects.
-  // { href: '/speaking', title: 'Speaking' },
+  { href: '/events', title: 'Events' },
+  // Hidden for now; the page still builds at /projects.
   // { href: '/projects', title: 'Projects' },
   { href: '/about', title: 'About' },
 ]

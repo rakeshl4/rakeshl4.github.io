@@ -1,8 +1,7 @@
 import { ReactNode } from 'react'
-import { ArrowUpRight, Calendar, MapPin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { formatDate } from 'pliny/utils/formatDate'
 import siteMetadata from '@/data/siteMetadata'
-import type { Talk } from '@/data/speakingData'
 import Image from './Image'
 import Link from './Link'
 import Tag from './Tag'
@@ -122,59 +121,6 @@ export function ProjectCard({ title, description, imgSrc, href, as: H = 'h2' }: 
           )}
         </H>
         <p className="text-muted text-base">{description}</p>
-      </div>
-    </CardShell>
-  )
-}
-
-const talkLinkLabels: Record<keyof NonNullable<Talk['links']>, string> = {
-  slides: 'Slides',
-  recording: 'Recording',
-  event: 'Event page',
-}
-
-export function SpeakingCard({ talk, as: H = 'h2' }: { talk: Talk; as?: Heading }) {
-  const links = Object.entries(talk.links ?? {}).filter(([, url]) => Boolean(url)) as [
-    keyof typeof talkLinkLabels,
-    string,
-  ][]
-  return (
-    <CardShell interactive={false}>
-      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-        <H className="text-fg text-xl leading-snug font-semibold tracking-tight">{talk.title}</H>
-        <div className="text-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <span className="text-fg font-medium">{talk.event}</span>
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-4 w-4" aria-hidden="true" />
-            <time dateTime={talk.date}>{formatDate(talk.date, siteMetadata.locale)}</time>
-          </span>
-          {talk.location && (
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              {talk.location}
-            </span>
-          )}
-        </div>
-        {talk.description && <p className="text-muted text-base">{talk.description}</p>}
-        {links.length > 0 && (
-          <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
-            {links.map(([kind, url]) => (
-              <li key={kind}>
-                <Link
-                  href={url}
-                  className="text-accent hover:text-accent-hover inline-flex items-center gap-1 font-medium transition-colors"
-                >
-                  {talkLinkLabels[kind]}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="sr-only">
-                    {` for ${talk.title}`}
-                    {url.startsWith('/') ? '' : ' (opens in a new tab)'}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </CardShell>
   )
